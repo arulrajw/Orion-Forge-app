@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orion Forge | Hackathon Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Mobile & PWA Support -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Orion Forge" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <div class="brand">
+        <img src="logo.png" alt="Orion Forge Logo" class="brand-logo-img" />
+        <h1>ORION <span>FORGE</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="install-app-btn" class="install-app-btn" aria-label="Install Orion Forge App">
+          <img src="logo.png" alt="" class="btn-logo-icon" />
+          <span>Install App</span>
+        </button>
+        <div class="team-badge">Team Portal</div>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Mobile Form Toggle Button -->
+      <button id="toggle-form-btn" class="mobile-toggle-btn" aria-label="Toggle Registration Form">
+        <span class="toggle-icon">+</span>
+        <span class="toggle-text">Add Hackathon</span>
+      </button>
+
+      <section class="card form-card is-collapsed" id="form-card">
+        <div class="form-header">
+          <h2>Register New Hackathon</h2>
+          <button type="button" id="close-form-btn" class="close-form-btn" aria-label="Close Form">✕</button>
+        </div>
+        <p class="subtitle">Log upcoming deadlines & registration details</p>
+
+        <form id="hackathon-form">
+          <div class="form-group">
+            <label for="hackathonName">Hackathon Name *</label>
+            <input type="text" id="hackathonName" placeholder="e.g. Orion Global Hackathon 2026" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="platform">Platform / Host</label>
+              <input type="text" id="platform" placeholder="e.g. Devpost, Unstop, MLH" />
+            </div>
+
+            <div class="form-group">
+              <label for="status">Registration Status</label>
+              <select id="status">
+                <option value="Registered">Registered</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Pending Submission">Pending Submission</option>
+                <option value="Submitted">Submitted</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phase">Current Phase / Stage</label>
+              <select id="phase">
+                <option value="Ideation">PPT</option>
+                <option value="Prototype / MVP Development">Prototype / MVP Development</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="deadline">Submission Deadline *</label>
+              <input type="datetime-local" id="deadline" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectUrl">Project / Repo Link</label>
+            <input type="url" id="projectUrl" placeholder="https://github.com/orion-forge/project" />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Team Notes & Deliverables</label>
+            <textarea id="notes" rows="3" placeholder="Key deliverables, tracks, or team roles..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>+ Add to Forge Dashboard</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <div>
+            <h2>Active Hackathons</h2>
+            <p class="subtitle">Track live countdowns and team milestones</p>
+          </div>
+          <span id="tracker-count" class="count-pill">0 Entries</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search by name or platform..." aria-label="Search hackathons" />
+          </div>
+          <div class="filter-group">
+            <select id="filter-phase" aria-label="Filter by phase">
+              <option value="all">All Phases</option>
+              <option value="Ideation">Ideation</option>
+              <option value="Prototype / MVP Development">Prototype / MVP Development</option>
+              <option value="Testing & Refinement">Testing & Refinement</option>
+              <option value="Final Submission Prep">Final Submission Prep</option>
+              <option value="Submitted / Under Review">Submitted / Under Review</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hackathon-list" class="hackathon-list">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PWA Installation Guide Modal -->
+  <div id="install-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <img src="logo.png" alt="Orion Forge Logo" class="modal-logo" />
+          <div>
+            <h3>Install Orion Forge</h3>
+            <p class="modal-subtitle">Add to your Home Screen for instant access</p>
+          </div>
+        </div>
+        <button id="close-install-modal" class="close-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="install-step">
+          <div class="step-badge">iOS</div>
+          <div class="step-content">
+            <strong>iPhone / iPad (Safari)</strong>
+            <p>1. Tap the <strong>Share</strong> button <span class="icon-highlight">⎋</span> at the bottom of Safari.</p>
+            <p>2. Scroll down and tap <strong>Add to Home Screen</strong> <span class="icon-highlight">➕</span>.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="step-badge">Android</div>
+          <div class="step-content">
+            <strong>Android (Chrome)</strong>
+            <p>1. Tap the <strong>3 dots menu</strong> <span class="icon-highlight">⋮</span> in top right.</p>
+            <p>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="step-badge">PC</div>
+          <div class="step-content">
+            <strong>Desktop (Chrome / Edge / Brave)</strong>
+            <p>Look for the <strong>Install icon</strong> <span class="icon-highlight">⊕</span> in your browser's address bar or menu.</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="dismiss-modal-btn" class="btn-primary modal-action-btn">Got It!</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
